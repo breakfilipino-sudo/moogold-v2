@@ -24,7 +24,8 @@ import {
 translate,
 type TranslationKey,
 } from "@/lib/i18n/translations";
-​const faqKeys = [
+​// FAQ translation keys mapped in display order for the landing accordion
+const faqKeys = [
 { question: "faqQuestionOne", answer: "faqAnswerOne" },
 { question: "faqQuestionTwo", answer: "faqAnswerTwo" },
 { question: "faqQuestionThree", answer: "faqAnswerThree" },
@@ -35,7 +36,8 @@ type TranslationKey,
 question: TranslationKey;
 answer: TranslationKey;
 }>;
-​const giftCardImages = {
+​// External brand artwork URLs used inside the gift card showcase
+const giftCardImages = {
 apple:
 "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/apple-gift-cards-landing-202006?.v=U0EzaXNyc2ZlYWVYR0IxNTgwM2hBenVpVFFlVk9JRDNmTy85OE54VXNkUDdNdktaODg4Q2pUb3oxbHJXYnlHTUJ3b1EyanZvd0crOUVVd3ZSZWl3MldaWlg4SXd3WDRBclNoVm5RMFA5SWZXNm9oamhpbmdGcHIwa2hOU3lmQkw&fmt=jpeg&hei=1176&qlt=90&wid=2982",
 amazon:
@@ -47,14 +49,18 @@ razer:
 sephora:
 "https://www.sephora.com/productimages/sku/s00540-main-zoom.jpg?imwidth=315",
 };
-​const cryptoLogos = {
+​// Cryptocurrency icon URLs rendered in the crypto service card
+const cryptoLogos = {
 bitcoin: "https://cdn.simpleicons.org/bitcoin",
 ethereum: "https://cdn.simpleicons.org/ethereum",
 tether: "https://cdn.simpleicons.org/tether",
 solana: "https://cdn.simpleicons.org/solana",
 xrp: "https://cdn.simpleicons.org/xrp",
 };
-​function AccountPreview({
+​/
+​Renders the hero account balance card and recent wallet activity feed.
+*/
+function AccountPreview({
 language,
 }: {
 language: LanguageCode;
@@ -64,7 +70,7 @@ const t = (key: TranslationKey) => translate(language, key);
 <div className="relative mx-auto w-full max-w-[450px]">
 <div className="absolute -right-5 top-14 h-44 w-44 rounded-full bg-[#138a5d]/8 blur-3xl" />
 ​<div className="relative">
-<div className="moogold-card-float relative z-10 rounded-[28px] bg-[#0c2b20] p-5 shadow-[0_30px_70px_rgba(17,55,42,.20)] sm:p-6">
+<div className="relative z-10 rounded-[28px] bg-[#0c2b20] p-5 shadow-[0_30px_70px_rgba(17,55,42,.20)] transition duration-500 hover:-translate-y-1 sm:p-6">
 <div className="flex items-start justify-between">
 <div>
 <p className="text-[11px] font-semibold text-white/45">MooGold</p>
@@ -120,40 +126,30 @@ const t = (key: TranslationKey) => translate(language, key);
 title: t("deposit"),
 detail: t("completed"),
 icon: ArrowDownLeft,
-bg: "bg-[#edf7f2]",
-color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("gold"),
 detail: t("goldHoldings"),
 icon: Gem,
-bg: "bg-[#f5f2e9]",
-color: "text-[#b18d3e]",
 done: false,
 },
 {
 title: t("crypto"),
 detail: t("crypto"),
 icon: CircleDollarSign,
-bg: "bg-[#eef1fa]",
-color: "text-[#647ce5]",
 done: false,
 },
 {
 title: t("giftCards"),
 detail: t("completed"),
 icon: WalletCards,
-bg: "bg-[#f2f6f3]",
-color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("referrals"),
 detail: t("referralReward"),
 icon: Users,
-bg: "bg-[#f5f0df]",
-color: "text-[#a7863c]",
 done: true,
 },
 ].map((item) => (
@@ -182,7 +178,10 @@ done: true,
 </div>
 );
 }
-​function WalletService({
+​/
+​Renders the personal wallet product highlight card.
+*/
+function WalletService({
 language,
 }: {
 language: LanguageCode;
@@ -215,7 +214,10 @@ const t = (key: TranslationKey) => translate(language, key);
 </div>
 );
 }
-​function GoldService({
+​/
+​Renders the gold trading and holdings showcase card.
+*/
+function GoldService({
 language,
 }: {
 language: LanguageCode;
@@ -257,7 +259,10 @@ M
 </div>
 );
 }
-​function CryptoCoin({
+​/
+​Renders an individual circular token badge in the crypto card.
+*/
+function CryptoCoin({
 logo,
 name,
 }: {
@@ -269,15 +274,18 @@ return (
 className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#111b35] bg-white shadow-lg"
 title={name}
 aria-label={name}
->
-<div
+​
+​<div
 className="h-5 w-5 bg-contain bg-center bg-no-repeat"
 style={{ backgroundImage: "url(" + logo + ")" }}
 />
 </div>
 );
 }
-​function CryptoService({
+​/
+​Renders the crypto service showcase card.
+*/
+function CryptoService({
 language,
 }: {
 language: LanguageCode;
@@ -316,7 +324,10 @@ const t = (key: TranslationKey) => translate(language, key);
 </div>
 );
 }
-​function GiftCardImage({
+​/
+​Renders a tilted gift card preview thumbnail with error fallback safety.
+*/
+function GiftCardImage({
 src,
 alt,
 tiltClass,
@@ -325,24 +336,35 @@ src: string;
 alt: string;
 tiltClass: string;
 }) {
-return (
+const [failed, setFailed] = useState(false);
+​return (
 <div
 className={
 "aspect-[1.55/1] w-[58px] shrink-0 overflow-hidden rounded-[8px] border border-white/90 bg-white shadow-[0_7px_16px_rgba(30,55,45,.12)] sm:w-[66px] " +
 tiltClass
 }
 >
+{failed ? (
+<div className="flex h-full w-full items-center justify-center bg-[#e5efe9] px-1 text-center text-[9px] font-bold text-[#1b2b24]">
+{alt.split(" ")[0]}
+</div>
+) : (
 <img
 src={src}
 alt={alt}
 className="h-full w-full object-cover"
 loading="lazy"
 referrerPolicy="no-referrer"
+onError={() => setFailed(true)}
 />
+)}
 </div>
 );
 }
-​function GiftCardService({
+​/
+​Renders the gift cards product showcase card.
+*/
+function GiftCardService({
 language,
 }: {
 language: LanguageCode;
@@ -391,7 +413,10 @@ tiltClass="rotate-2 transition-transform duration-500 group-hover:-translate-y-1
 </div>
 );
 }
-​function ReferralService({
+​/
+​Renders the referral program showcase card.
+*/
+function ReferralService({
 language,
 }: {
 language: LanguageCode;
@@ -434,7 +459,11 @@ M
 </div>
 );
 }
-​export default function MooGoldLanding({
+​/
+​Renders the public MooGold landing page with PWA install support,
+​product overview, security highlights, mobile app preview, and FAQ.
+*/
+export default function MooGoldLanding({
 initialLanguage = "en",
 }: {
 initialLanguage?: LanguageCode;
@@ -444,21 +473,37 @@ const [openFaq, setOpenFaq] = useState<number | null>(0);
 const [isStandalone, setIsStandalone] = useState(false);
 ​const t = (key: TranslationKey) => translate(initialLanguage, key);
 ​useEffect(() => {
+// Detect whether the app is already launched in standalone PWA mode
 const checkStandalone = () => {
+try {
 const displayStandalone =
 window.matchMedia("(display-mode: standalone)").matches ||
-Boolean((window.navigator as { standalone?: boolean }).standalone);
+Boolean(
+(window.navigator as Navigator & { standalone?: boolean })
+.standalone,
+);
 setIsStandalone(displayStandalone);
+} catch {
+setIsStandalone(false);
+}
 };
 ​checkStandalone();
-const mediaQuery = window.matchMedia("(display-mode: standalone)");
+​let mediaQuery: MediaQueryList | null = null;
+try {
+mediaQuery = window.matchMedia("(display-mode: standalone)");
 mediaQuery.addEventListener("change", checkStandalone);
-return () => mediaQuery.removeEventListener("change", checkStandalone);
+} catch {
+mediaQuery = null;
+}
+​return () => {
+if (mediaQuery) {
+mediaQuery.removeEventListener("change", checkStandalone);
+}
+};
 }, []);
 ​return (
 <main className="moogold-landing min-h-screen overflow-x-hidden bg-[#f7faf8] text-[#17231e]">
-<style>{@keyframes moogold-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } } .moogold-card-float { animation: moogold-card-float 6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .moogold-card-float { animation: none; } }}</style>
-​<header className="fixed inset-x-0 top-0 z-[100] border-b border-[#e4ebe7]/90 bg-[#f7faf8]/95 backdrop-blur-xl">
+<header className="fixed inset-x-0 top-0 z-[100] border-b border-[#e4ebe7]/90 bg-[#f7faf8]/95 backdrop-blur-xl">
 {!isStandalone && (
 <div className="border-b border-[#0a2219] bg-[#0c2b20] px-4 py-2 text-white sm:px-6">
 <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
@@ -604,7 +649,7 @@ className={
 </span>
 </div>
 </div>
-<AccountPreview language={initialLanguage} />
+​<AccountPreview language={initialLanguage} />
 </div>
 </section>
 </div>
@@ -624,7 +669,7 @@ className="relative z-20 scroll-mt-20 bg-[#f7faf8]"
 {t("productsDescription")}
 </p>
 </div>
-<div className="mt-8 overflow-hidden rounded-[28px] border border-[#cbded3] bg-[#0d2c21] p-6 text-white sm:p-8 lg:p-10">
+​<div className="mt-8 overflow-hidden rounded-[28px] border border-[#cbded3] bg-[#0d2c21] p-6 text-white sm:p-8 lg:p-10">
 <div className="grid gap-6 sm:grid-cols-[1fr_auto] sm:items-center">
 <div className="max-w-2xl">
 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8bd8b1]">
@@ -642,7 +687,7 @@ className="relative z-20 scroll-mt-20 bg-[#f7faf8]"
 </div>
 </div>
 </div>
-<div className="mt-8 grid gap-4 md:grid-cols-2">
+​<div className="mt-8 grid gap-4 md:grid-cols-2">
 <WalletService language={initialLanguage} />
 <GoldService language={initialLanguage} />
 <CryptoService language={initialLanguage} />
@@ -669,7 +714,7 @@ className="relative z-20 scroll-mt-20 border-y border-[#e4ebe7] bg-white"
 {t("securityDescription")}
 </p>
 </div>
-<div className="divide-y divide-[#dfe8e3] rounded-2xl border border-[#dfe8e3] bg-white px-5">
+​<div className="divide-y divide-[#dfe8e3] rounded-2xl border border-[#dfe8e3] bg-white px-5">
 <div className="flex gap-4 py-5">
 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#edf7f2]">
 <ShieldCheck className="h-4 w-4 text-[#138a5d]" />
@@ -683,7 +728,7 @@ className="relative z-20 scroll-mt-20 border-y border-[#e4ebe7] bg-white"
 </p>
 </div>
 </div>
-<div className="flex gap-4 py-5">
+​<div className="flex gap-4 py-5">
 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#edf7f2]">
 <LockKeyhole className="h-4 w-4 text-[#138a5d]" />
 </div>
@@ -696,7 +741,7 @@ className="relative z-20 scroll-mt-20 border-y border-[#e4ebe7] bg-white"
 </p>
 </div>
 </div>
-<div className="flex gap-4 py-5">
+​<div className="flex gap-4 py-5">
 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#edf7f2]">
 <Users className="h-4 w-4 text-[#138a5d]" />
 </div>
@@ -746,7 +791,7 @@ Android
 </div>
 </div>
 </div>
-<div className="hidden justify-end lg:flex">
+​<div className="hidden justify-end lg:flex">
 <div className="w-[230px] rounded-[26px] border border-white/10 bg-white/[0.06] p-2.5 shadow-2xl">
 <div className="rounded-[20px] bg-[#f7faf8] p-3.5 text-[#17231e]">
 <div className="flex items-center justify-between">
@@ -789,7 +834,7 @@ className="relative z-20 scroll-mt-20 border-b border-[#e4ebe7] bg-[#f7faf8]"
 {t("faqDescription")}
 </p>
 </div>
-<div className="mt-7 divide-y divide-[#e5ebe8] overflow-hidden rounded-2xl border border-[#dfe7e2] bg-white">
+​<div className="mt-7 divide-y divide-[#e5ebe8] overflow-hidden rounded-2xl border border-[#dfe7e2] bg-white">
 {faqKeys.map((faq, index) => {
 const open = openFaq === index;
 ​return (
