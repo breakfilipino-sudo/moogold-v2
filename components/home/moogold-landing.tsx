@@ -210,9 +210,7 @@ const t = (key: TranslationKey) => translate(language, key);
 </div>
 );
 }
-​/
-​Renders the gold trading and holdings showcase card.
-*/
+
 function GoldService({
 language,
 }: {
