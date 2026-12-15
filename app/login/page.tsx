@@ -73,7 +73,16 @@ const localDigits = digits.length > 10 ? digits.slice(-10) : digits;
 ​if (localDigits.length <= 7) {
 return value;
 }
-​return ${localDigits.slice(0, 3)}****${localDigits.slice(-4)};
+​return localDigits.slice(0, 3) + "****" + localDigits.slice(-4);
+}
+​function handleInputFocus(event: React.FocusEvent<HTMLInputElement>) {
+const input = event.currentTarget;
+window.setTimeout(() => {
+input.scrollIntoView({
+behavior: "smooth",
+block: "center",
+});
+}, 180);
 }
 ​export default function LoginPage() {
 const router = useRouter();
@@ -89,28 +98,16 @@ const [loading, setLoading] = useState(false);
 const [another, setAnother] = useState(false);
 const [showPin, setShowPin] = useState(false);
 ​const pinRefs = useRef<Array<HTMLInputElement | null>>([]);
-const formRef = useRef<HTMLFormElement | null>(null);
 ​const t = (key: Parameters<typeof translate>[1]) => translate("en", key);
 ​const active =
 remembered && !another
 ? remembered
 : null;
 ​const accountNumberPlaceholder = t("accountNumberPlaceholder");
-​function handleInputFocus(element: HTMLElement | null) {
-if (!element) return;
-​window.setTimeout(() => {
-element.scrollIntoView({
-behavior: "smooth",
-block: "center",
-});
-}, 180);
-}
 ​useEffect(() => {
 if (active) {
 const timer = window.setTimeout(() => {
-const firstPin = pinRefs.current[0];
-firstPin?.focus();
-handleInputFocus(firstPin);
+pinRefs.current[0]?.focus();
 }, 100);
 ​return () => {
 window.clearTimeout(timer);
@@ -281,9 +278,7 @@ input.value = "";
 }
 });
 ​window.setTimeout(() => {
-const phoneInput = document.getElementById("phone");
-phoneInput?.focus();
-handleInputFocus(phoneInput);
+document.getElementById("phone")?.focus();
 }, 0);
 }
 ​const pinString = pin.join("");
@@ -296,11 +291,7 @@ light
 hideHeading
 hideStep
 >
-<form
-ref={formRef}
-onSubmit={submit}
-className="relative pb-24 transition-transform duration-200 focus-within:-translate-y-4 sm:pb-12 sm:focus-within:translate-y-0"
->
+<form onSubmit={submit} className="relative pb-16">
 {active ? (
 <div className="mb-4 text-center">
 <p className="text-sm font-medium tracking-[0.02em] text-[#718078]">
@@ -316,11 +307,11 @@ className="relative pb-24 transition-transform duration-200 focus-within:-transl
 id="phone"
 name="phone"
 value={phone}
-onFocus={(event) => handleInputFocus(event.currentTarget)}
 onChange={(event) => {
 setPhone(event.target.value);
 setError("");
 }}
+onFocus={handleInputFocus}
 type="tel"
 required
 inputMode="tel"
@@ -362,12 +353,16 @@ autoComplete="off"
 maxLength={1}
 pattern="[0-9]*"
 defaultValue=""
-onFocus={(event) => handleInputFocus(event.currentTarget)}
+onFocus={handleInputFocus}
 onInput={(event) => handlePinInput(index, event)}
 onKeyDown={(event) => handlePinKeyDown(index, event)}
 onPaste={(event) => handlePinPaste(index, event)}
-aria-label={PIN digit ${index + 1}}
-className={h-14 w-full scroll-mt-24 rounded-xl border border-[#d3ddd7] bg-white text-center text-[18px] font-bold text-[#17231e] shadow-[0_3px_10px_rgba(20,45,35,0.04)] outline-none transition focus:border-[#138a5d] focus:shadow-[0_3px_14px_rgba(19,138,93,0.10)] ${ showPin ? "" : "[&]:[-webkit-text-security:disc]" }}
+aria-label={"PIN digit " + (index + 1)}
+className={
+showPin
+? "h-14 w-full scroll-mt-24 rounded-xl border border-[#d3ddd7] bg-white text-center text-[18px] font-bold text-[#17231e] shadow-[0_3px_10px_rgba(20,45,35,0.04)] outline-none transition focus:border-[#138a5d] focus:shadow-[0_3px_14px_rgba(19,138,93,0.10)]"
+: "h-14 w-full scroll-mt-24 rounded-xl border border-[#d3ddd7] bg-white text-center text-[18px] font-bold text-[#17231e] shadow-[0_3px_10px_rgba(20,45,35,0.04)] outline-none transition focus:border-[#138a5d] focus:shadow-[0_3px_14px_rgba(19,138,93,0.10)] [&]:[-webkit-text-security:disc]"
+}
 />
 ))}
 </div>
