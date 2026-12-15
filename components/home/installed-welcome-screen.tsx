@@ -14,22 +14,19 @@ WalletCards,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { LanguageCode } from "@/lib/i18n/languages";
-​// Service item definition for the rotating feature showcase
-type Service = {
+​type Service = {
 title: string;
 description: string;
 icon: LucideIcon;
 };
-​// Localized copy structure for the installed welcome screen
-type WelcomeCopy = {
+​type WelcomeCopy = {
 welcome: string;
 tagline: string;
 login: string;
 createAccount: string;
 services: Service[];
 };
-​// Translations for supported languages
-const copy: Record<LanguageCode, WelcomeCopy> = {
+​const copy: Record<LanguageCode, WelcomeCopy> = {
 en: {
 welcome: "Welcome to MooGold",
 tagline: "Grow your money. Own your future.",
@@ -223,10 +220,7 @@ icon: ArrowLeftRight,
 ],
 },
 };
-​/
-​Welcome screen displayed when launching the installed PWA without an active session.
-*/
-export default function InstalledWelcomeScreen({
+​export default function InstalledWelcomeScreen({
 initialLanguage = "en",
 }: {
 initialLanguage?: LanguageCode;
@@ -234,9 +228,7 @@ initialLanguage?: LanguageCode;
 const language = copy[initialLanguage] ? initialLanguage : "en";
 const content = copy[language];
 const [activeIndex, setActiveIndex] = useState(0);
-​// Automatically cycle through service cards unless reduced motion is preferred
-useEffect(() => {
-try {
+​useEffect(() => {
 const reducedMotion = window.matchMedia(
 "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -245,11 +237,8 @@ const reducedMotion = window.matchMedia(
 setActiveIndex((current) => (current + 1) % content.services.length);
 }, 2500);
 ​return () => window.clearInterval(interval);
-} catch (error) {
-console.error("Failed to initialize service carousel interval:", error);
-}
 }, [content.services.length]);
-​const service = content.services[activeIndex] ?? content.services[0];
+​const service = content.services[activeIndex];
 const ServiceIcon = service.icon;
 ​return (
 <main className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#071b13] px-5 py-8 text-white sm:px-6">
@@ -262,7 +251,6 @@ aria-hidden="true"
 className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#cba75b]/10 blur-3xl"
 />
 ​<section className="relative mx-auto flex w-full max-w-md flex-col">
-{/* Enlarged MooGold brand mark */}
 <div className="mb-8 flex justify-center sm:justify-start">
 <Image
 src="/images/moogold-logo.png"
