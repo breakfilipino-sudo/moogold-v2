@@ -266,8 +266,8 @@ return (
 className="flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-[#111b35] bg-white shadow-lg"
 title={name}
 aria-label={name}
-​
-​<div
+>
+<div
 className="h-5 w-5 bg-contain bg-center bg-no-repeat"
 style={{ backgroundImage: "url(" + logo + ")" }}
 />
