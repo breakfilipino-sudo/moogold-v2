@@ -253,9 +253,7 @@ M
 </div>
 );
 }
-​/
-​Renders an individual circular token badge in the crypto card.
-*/
+
 function CryptoCoin({
 logo,
 name,
@@ -276,9 +274,7 @@ style={{ backgroundImage: "url(" + logo + ")" }}
 </div>
 );
 }
-​/
-​Renders the crypto service showcase card.
-*/
+
 function CryptoService({
 language,
 }: {
@@ -318,9 +314,7 @@ const t = (key: TranslationKey) => translate(language, key);
 </div>
 );
 }
-​/
-​Renders a tilted gift card preview thumbnail with error fallback safety.
-*/
+​
 function GiftCardImage({
 src,
 alt,
@@ -355,9 +349,7 @@ onError={() => setFailed(true)}
 </div>
 );
 }
-​/
-​Renders the gift cards product showcase card.
-*/
+​
 function GiftCardService({
 language,
 }: {
@@ -407,9 +399,7 @@ tiltClass="rotate-2 transition-transform duration-500 group-hover:-translate-y-1
 </div>
 );
 }
-​/
-​Renders the referral program showcase card.
-*/
+
 function ReferralService({
 language,
 }: {
@@ -453,10 +443,7 @@ M
 </div>
 );
 }
-​/
-​Renders the public MooGold landing page with PWA install support,
-​product overview, security highlights, mobile app preview, and FAQ.
-*/
+
 export default function MooGoldLanding({
 initialLanguage = "en",
 }: {
