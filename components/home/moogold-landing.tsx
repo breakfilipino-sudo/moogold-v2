@@ -176,9 +176,7 @@ done: true,
 </div>
 );
 }
-​/
-​Renders the personal wallet product highlight card.
-*/
+
 function WalletService({
 language,
 }: {
