@@ -1,6 +1,6 @@
 "use client";
-import Image from "next/image";
-​import Link from "next/link";
+​import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
 ArrowDownToLine,
@@ -14,19 +14,22 @@ WalletCards,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { LanguageCode } from "@/lib/i18n/languages";
-​type Service = {
+​// Service item definition for the rotating feature showcase
+type Service = {
 title: string;
 description: string;
 icon: LucideIcon;
 };
-​type WelcomeCopy = {
+​// Localized copy structure for the installed welcome screen
+type WelcomeCopy = {
 welcome: string;
 tagline: string;
 login: string;
 createAccount: string;
 services: Service[];
 };
-​const copy: Record<LanguageCode, WelcomeCopy> = {
+​// Translations for supported languages
+const copy: Record<LanguageCode, WelcomeCopy> = {
 en: {
 welcome: "Welcome to MooGold",
 tagline: "Grow your money. Own your future.",
@@ -220,7 +223,10 @@ icon: ArrowLeftRight,
 ],
 },
 };
-​export default function InstalledWelcomeScreen({
+​/
+​Welcome screen displayed when launching the installed PWA without an active session.
+*/
+export default function InstalledWelcomeScreen({
 initialLanguage = "en",
 }: {
 initialLanguage?: LanguageCode;
@@ -228,7 +234,9 @@ initialLanguage?: LanguageCode;
 const language = copy[initialLanguage] ? initialLanguage : "en";
 const content = copy[language];
 const [activeIndex, setActiveIndex] = useState(0);
-​useEffect(() => {
+​// Automatically cycle through service cards unless reduced motion is preferred
+useEffect(() => {
+try {
 const reducedMotion = window.matchMedia(
 "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -237,8 +245,11 @@ const reducedMotion = window.matchMedia(
 setActiveIndex((current) => (current + 1) % content.services.length);
 }, 2500);
 ​return () => window.clearInterval(interval);
+} catch (error) {
+console.error("Failed to initialize service carousel interval:", error);
+}
 }, [content.services.length]);
-​const service = content.services[activeIndex];
+​const service = content.services[activeIndex] ?? content.services[0];
 const ServiceIcon = service.icon;
 ​return (
 <main className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#071b13] px-5 py-8 text-white sm:px-6">
@@ -251,6 +262,7 @@ aria-hidden="true"
 className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#cba75b]/10 blur-3xl"
 />
 ​<section className="relative mx-auto flex w-full max-w-md flex-col">
+{/* Enlarged MooGold brand mark */}
 <div className="mb-8 flex justify-center sm:justify-start">
 <Image
 src="/images/moogold-logo.png"
@@ -261,7 +273,7 @@ priority
 className="h-16 w-16 rounded-2xl object-contain shadow-[0_12px_30px_rgba(0,0,0,0.35)] sm:h-20 sm:w-20"
 />
 </div>
-<div>
+​<div>
 <h1 className="max-w-sm text-3xl font-bold leading-[1.15] tracking-[-0.05em] sm:text-4xl">
 {content.welcome}
 </h1>
@@ -312,9 +324,13 @@ aria-label="Choose a service slide"
 key={item.title}
 type="button"
 onClick={() => setActiveIndex(index)}
-aria-label={Show ${item.title}}
+aria-label={"Show " + item.title}
 aria-current={activeIndex === index ? "true" : undefined}
-className={h-1.5 rounded-full transition-all duration-300 ${ activeIndex === index ? "w-6 bg-[#d5b56e]" : "w-1.5 bg-white/25 hover:bg-white/50" }}
+className={
+activeIndex === index
+? "h-1.5 w-6 rounded-full bg-[#d5b56e] transition-all duration-300"
+: "h-1.5 w-1.5 rounded-full bg-white/25 transition-all duration-300 hover:bg-white/50"
+}
 />
 ))}
 </div>
