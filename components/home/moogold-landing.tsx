@@ -57,9 +57,7 @@ tether: "https://cdn.simpleicons.org/tether",
 solana: "https://cdn.simpleicons.org/solana",
 xrp: "https://cdn.simpleicons.org/xrp",
 };
-​/
-​Renders the hero account balance card and recent wallet activity feed.
-*/
+
 function AccountPreview({
 language,
 }: {
