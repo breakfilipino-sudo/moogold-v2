@@ -1,8 +1,5 @@
 "use client";
-​import InstallAppButton from "@/components/pwa/install-app-button";
-import PublicLanguageSelector from "@/components/home/public-language-selector";
-import type { LanguageCode } from "@/lib/i18n/languages";
-import Image from "next/image";
+​import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
 ArrowDownLeft,
@@ -20,7 +17,9 @@ Users,
 WalletCards,
 X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+​import InstallAppButton from "@/components/pwa/install-app-button";
+import PublicLanguageSelector from "@/components/home/public-language-selector";
+import type { LanguageCode } from "@/lib/i18n/languages";
 import {
 translate,
 type TranslationKey,
@@ -121,47 +120,35 @@ const t = (key: TranslationKey) => translate(language, key);
 title: t("deposit"),
 detail: t("completed"),
 icon: ArrowDownLeft,
-bg: "bg-[#edf7f2]",
-color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("gold"),
 detail: t("goldHoldings"),
 icon: Gem,
-bg: "bg-[#f5f2e9]",
-color: "text-[#b18d3e]",
 done: false,
 },
 {
 title: t("crypto"),
 detail: t("crypto"),
 icon: CircleDollarSign,
-bg: "bg-[#eef1fa]",
-color: "text-[#647ce5]",
 done: false,
 },
 {
 title: t("giftCards"),
 detail: t("completed"),
 icon: WalletCards,
-bg: "bg-[#f2f6f3]",
-color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("referrals"),
 detail: t("referralReward"),
 icon: Users,
-bg: "bg-[#f5f0df]",
-color: "text-[#a7863c]",
 done: true,
 },
 ].map((item) => (
 <div key={item.title} className="flex items-center gap-3">
-<div
-className={flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${item.bg} ${item.color}}
->
+<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#edf7f2] text-[#138a5d]">
 <item.icon className="h-3.5 w-3.5" />
 </div>
 <div className="min-w-0 flex-1">
@@ -275,7 +262,7 @@ aria-label={name}
 >
 <div
 className="h-5 w-5 bg-contain bg-center bg-no-repeat"
-style={{ backgroundImage: url(${logo}) }}
+style={{ backgroundImage: "url(" + logo + ")" }}
 />
 </div>
 );
@@ -330,7 +317,10 @@ className?: string;
 }) {
 return (
 <div
-className={aspect-[1.55/1] w-[58px] shrink-0 overflow-hidden rounded-[8px] border border-white/90 bg-white shadow-[0_7px_16px_rgba(30,55,45,.12)] sm:w-[66px] ${className ?? ""}}
+className={
+"aspect-[1.55/1] w-[58px] shrink-0 overflow-hidden rounded-[8px] border border-white/90 bg-white shadow-[0_7px_16px_rgba(30,55,45,.12)] sm:w-[66px] " +
+(className ?? "")
+}
 >
 <img
 src={src}
@@ -442,46 +432,35 @@ initialLanguage?: LanguageCode;
 const [mobileOpen, setMobileOpen] = useState(false);
 const [openFaq, setOpenFaq] = useState<number | null>(0);
 const [isStandalone, setIsStandalone] = useState(false);
+​const t = (key: TranslationKey) => translate(initialLanguage, key);
 ​useEffect(() => {
 const checkStandalone = () => {
-const standaloneMatch = window.matchMedia(
-"(display-mode: standalone)",
-).matches;
-const iosStandalone =
-"standalone" in window.navigator &&
-Boolean(
-(window.navigator as Navigator & { standalone?: boolean }).standalone,
-);
-setIsStandalone(standaloneMatch || iosStandalone);
+const displayStandalone =
+window.matchMedia("(display-mode: standalone)").matches ||
+Boolean((window.navigator as { standalone?: boolean }).standalone);
+setIsStandalone(displayStandalone);
 };
 ​checkStandalone();
+const mediaQuery = window.matchMedia("(display-mode: standalone)");
+mediaQuery.addEventListener("change", checkStandalone);
+return () => mediaQuery.removeEventListener("change", checkStandalone);
 }, []);
-​const t = (key: TranslationKey) => translate(initialLanguage, key);
 ​return (
 <main className="moogold-landing min-h-screen overflow-x-hidden bg-[#f7faf8] text-[#17231e]">
 <style jsx global>{@keyframes moogold-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } } .moogold-card-float { animation: moogold-card-float 6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .moogold-card-float { animation: none; } }}</style>
 ​<header className="fixed inset-x-0 top-0 z-[100] border-b border-[#e4ebe7]/90 bg-[#f7faf8]/95 backdrop-blur-xl">
 {!isStandalone && (
-<div className="border-b border-[#184836] bg-[#0c2b20] px-4 py-2.5 text-white sm:px-6 lg:px-8">
+<div className="border-b border-[#0a2219] bg-[#0c2b20] px-4 py-2 text-white sm:px-6">
 <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
 <div className="flex min-w-0 items-center gap-2.5">
-<Image
-src="/images/moogold-logo.png"
-alt="MooGold"
-width={36}
-height={36}
-className="h-9 w-9 shrink-0 rounded-xl border border-white/10 bg-[#071b13] p-1 object-contain"
-/>
-<div className="min-w-0">
-<p className="truncate text-xs font-bold tracking-[-0.02em] text-white sm:text-[13px]">
-MooGold App
-</p>
-<p className="truncate text-[11px] text-white/70">
-Install for faster access & full-screen experience
+<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#d5b56e] text-xs font-black text-[#14251c]">
+M
+</span>
+<p className="truncate text-xs font-medium text-white/90">
+MooGold App — Install for fast access
 </p>
 </div>
-</div>
-<InstallAppButton className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#d5b56e] px-3.5 py-2 text-xs font-bold text-[#14251c] shadow-sm transition hover:bg-[#e3c783]" />
+<InstallAppButton className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#d5b56e] px-3 py-1.5 text-[11px] font-bold text-[#14251c] transition hover:bg-[#e3c783]" />
 </div>
 </div>
 )}
@@ -575,11 +554,9 @@ className="rounded-xl border border-[#dce5e0] py-3 text-center text-sm font-bold
 </div>
 ) : null}
 </header>
-​<div className="relative min-h-screen">
-<section
-className={border-b border-[#e4ebe7] bg-white ${ !isStandalone ? "pt-[124px]" : "pt-[68px]" }}
->
-<div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_450px] lg:px-8 lg:py-16">
+​<div className={isStandalone ? "relative min-h-screen" : "relative min-h-screen pt-11"}>
+<section className="h-full border-b border-[#e4ebe7] bg-white pt-[68px]">
+<div className="mx-auto grid h-full max-w-6xl items-center gap-12 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_450px] lg:px-8 lg:py-16">
 <div className="max-w-[560px]">
 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#138a5d]">
 {t("heroEyebrow")}
@@ -617,7 +594,7 @@ className={border-b border-[#e4ebe7] bg-white ${ !isStandalone ? "pt-[124px]" : 
 </div>
 ​<section
 id="products"
-className="relative z-20 scroll-mt-32 bg-[#f7faf8]"
+className="relative z-20 scroll-mt-20 bg-[#f7faf8]"
 >
 <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
 <div>
@@ -660,7 +637,7 @@ className="relative z-20 scroll-mt-32 bg-[#f7faf8]"
 </section>
 ​<section
 id="security"
-className="relative z-20 scroll-mt-32 border-y border-[#e4ebe7] bg-white"
+className="relative z-20 scroll-mt-20 border-y border-[#e4ebe7] bg-white"
 >
 <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 lg:px-8 lg:py-16">
 <div className="rounded-[28px] border border-[#dfe8e3] bg-[#f7faf8] p-6 sm:p-8 lg:p-10">
@@ -782,7 +759,7 @@ Moo<span className="text-[#138a5d]">Gold</span>
 </section>
 ​<section
 id="faq"
-className="relative z-20 scroll-mt-32 border-b border-[#e4ebe7] bg-[#f7faf8]"
+className="relative z-20 scroll-mt-20 border-b border-[#e4ebe7] bg-[#f7faf8]"
 >
 <div className="mx-auto max-w-3xl px-5 py-14 sm:px-6 lg:py-18">
 <div className="text-center">
@@ -811,7 +788,11 @@ className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left tr
 {t(faq.question)}
 </span>
 <ChevronDown
-className={h-4 w-4 shrink-0 text-[#8d9892] transition-transform ${open ? "rotate-180" : ""}}
+className={
+open
+? "h-4 w-4 shrink-0 rotate-180 text-[#8d9892] transition-transform"
+: "h-4 w-4 shrink-0 text-[#8d9892] transition-transform"
+}
 />
 </button>
 {open ? (
