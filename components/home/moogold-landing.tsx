@@ -1,5 +1,7 @@
 "use client";
-​import { useEffect, useState } from "react";
+​import InstallAppButton from "@/components/pwa/install-app-button";
+import PublicLanguageSelector from "@/components/home/public-language-selector";
+import type { LanguageCode } from "@/lib/i18n/languages";
 import Link from "next/link";
 import {
 ArrowDownLeft,
@@ -17,9 +19,7 @@ Users,
 WalletCards,
 X,
 } from "lucide-react";
-​import InstallAppButton from "@/components/pwa/install-app-button";
-import PublicLanguageSelector from "@/components/home/public-language-selector";
-import type { LanguageCode } from "@/lib/i18n/languages";
+import { useEffect, useState } from "react";
 import {
 translate,
 type TranslationKey,
@@ -120,30 +120,40 @@ const t = (key: TranslationKey) => translate(language, key);
 title: t("deposit"),
 detail: t("completed"),
 icon: ArrowDownLeft,
+bg: "bg-[#edf7f2]",
+color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("gold"),
 detail: t("goldHoldings"),
 icon: Gem,
+bg: "bg-[#f5f2e9]",
+color: "text-[#b18d3e]",
 done: false,
 },
 {
 title: t("crypto"),
 detail: t("crypto"),
 icon: CircleDollarSign,
+bg: "bg-[#eef1fa]",
+color: "text-[#647ce5]",
 done: false,
 },
 {
 title: t("giftCards"),
 detail: t("completed"),
 icon: WalletCards,
+bg: "bg-[#f2f6f3]",
+color: "text-[#138a5d]",
 done: true,
 },
 {
 title: t("referrals"),
 detail: t("referralReward"),
 icon: Users,
+bg: "bg-[#f5f0df]",
+color: "text-[#a7863c]",
 done: true,
 },
 ].map((item) => (
@@ -309,17 +319,17 @@ const t = (key: TranslationKey) => translate(language, key);
 ​function GiftCardImage({
 src,
 alt,
-className,
+tiltClass,
 }: {
 src: string;
 alt: string;
-className?: string;
+tiltClass: string;
 }) {
 return (
 <div
 className={
 "aspect-[1.55/1] w-[58px] shrink-0 overflow-hidden rounded-[8px] border border-white/90 bg-white shadow-[0_7px_16px_rgba(30,55,45,.12)] sm:w-[66px] " +
-(className ?? "")
+tiltClass
 }
 >
 <img
@@ -354,27 +364,27 @@ const t = (key: TranslationKey) => translate(language, key);
 <GiftCardImage
 src={giftCardImages.apple}
 alt="Apple Gift Card"
-className="-rotate-5 transition-transform duration-500 group-hover:-translate-y-1"
+tiltClass="-rotate-3 transition-transform duration-500 group-hover:-translate-y-1"
 />
 <GiftCardImage
 src={giftCardImages.amazon}
 alt="Amazon Gift Card"
-className="-rotate-2 transition-transform duration-500 group-hover:-translate-y-1"
+tiltClass="-rotate-1 transition-transform duration-500 group-hover:-translate-y-1"
 />
 <GiftCardImage
 src={giftCardImages.playstation}
 alt="PlayStation Gift Card"
-className="rotate-2 transition-transform duration-500 group-hover:-translate-y-1"
+tiltClass="rotate-1 transition-transform duration-500 group-hover:-translate-y-1"
 />
 <GiftCardImage
 src={giftCardImages.razer}
 alt="Razer Gift Card"
-className="-rotate-3 transition-transform duration-500 group-hover:-translate-y-1"
+tiltClass="-rotate-2 transition-transform duration-500 group-hover:-translate-y-1"
 />
 <GiftCardImage
 src={giftCardImages.sephora}
 alt="Sephora Gift Card"
-className="rotate-3 transition-transform duration-500 group-hover:-translate-y-1"
+tiltClass="rotate-2 transition-transform duration-500 group-hover:-translate-y-1"
 />
 </div>
 </div>
@@ -447,7 +457,7 @@ return () => mediaQuery.removeEventListener("change", checkStandalone);
 }, []);
 ​return (
 <main className="moogold-landing min-h-screen overflow-x-hidden bg-[#f7faf8] text-[#17231e]">
-<style jsx global>{@keyframes moogold-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } } .moogold-card-float { animation: moogold-card-float 6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .moogold-card-float { animation: none; } }}</style>
+<style>{@keyframes moogold-card-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } } .moogold-card-float { animation: moogold-card-float 6s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .moogold-card-float { animation: none; } }}</style>
 ​<header className="fixed inset-x-0 top-0 z-[100] border-b border-[#e4ebe7]/90 bg-[#f7faf8]/95 backdrop-blur-xl">
 {!isStandalone && (
 <div className="border-b border-[#0a2219] bg-[#0c2b20] px-4 py-2 text-white sm:px-6">
@@ -554,9 +564,15 @@ className="rounded-xl border border-[#dce5e0] py-3 text-center text-sm font-bold
 </div>
 ) : null}
 </header>
-​<div className={isStandalone ? "relative min-h-screen" : "relative min-h-screen pt-11"}>
-<section className="h-full border-b border-[#e4ebe7] bg-white pt-[68px]">
-<div className="mx-auto grid h-full max-w-6xl items-center gap-12 px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_450px] lg:px-8 lg:py-16">
+​<div className="relative h-screen overflow-hidden">
+<section
+className={
+!isStandalone
+? "h-full border-b border-[#e4ebe7] bg-white pt-[114px]"
+: "h-full border-b border-[#e4ebe7] bg-white pt-[68px]"
+}
+>
+<div className="mx-auto grid h-full max-w-6xl items-center gap-12 overflow-y-auto px-5 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1fr_450px] lg:overflow-visible lg:px-8 lg:py-16">
 <div className="max-w-[560px]">
 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#138a5d]">
 {t("heroEyebrow")}
