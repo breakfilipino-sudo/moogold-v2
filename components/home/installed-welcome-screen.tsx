@@ -255,92 +255,81 @@ export default function InstalledWelcomeScreen({
   const formattedTotal = String(content.services.length).padStart(2, "0");
 
   return (
-    <main className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
-      {/* Subtle architectural grid background */}
+    <main className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
+      {/* Subtle dot grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1f6f4f_1px,transparent_1px)] opacity-20 [background-size:28px_28px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_20%,#000_25%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1f6f4f_1px,transparent_1px)] opacity-20 [background-size:26px_26px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_25%,transparent_100%)]"
       />
 
-      {/* Ambient lighting */}
+      {/* Ambient glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#169b67]/20 blur-[100px]"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#169b67]/20 blur-[95px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#d5b56e]/12 blur-[95px]"
+        className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#d5b56e]/12 blur-[90px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-md flex-1 flex-col justify-between px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:justify-center sm:gap-10 sm:px-6 sm:py-12">
-        {/* Top Brand Header */}
-        <header className="flex items-center justify-center sm:justify-start">
-          <div className="relative flex items-center gap-3">
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-2xl bg-[#d5b56e]/25 blur-md"
-              />
-              <Image
-                src="/images/moogold-logo.png"
-                alt="MooGold logo"
-                width={160}
-                height={160}
-                priority
-                className="relative h-12 w-12 rounded-2xl border border-white/10 object-contain shadow-[0_10px_28px_rgba(0,0,0,0.45)] sm:h-14 sm:w-14"
-              />
-            </div>
-            <span className="text-xl font-bold tracking-[-0.03em] text-white">
-              Moo<span className="text-[#e2c278]">Gold</span>
-            </span>
+      <div className="relative mx-auto flex h-full w-full max-w-md flex-col justify-between px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:justify-center sm:gap-7 sm:px-6 sm:py-8">
+        {/* Logo only */}
+        <header className="flex justify-center sm:justify-start">
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-2xl bg-[#d5b56e]/25 blur-md"
+            />
+            <Image
+              src="/images/moogold-logo.png"
+              alt="MooGold logo"
+              width={160}
+              height={160}
+              priority
+              className="relative h-12 w-12 rounded-2xl border border-white/10 object-contain shadow-[0_10px_24px_rgba(0,0,0,0.45)] sm:h-14 sm:w-14"
+            />
           </div>
         </header>
 
         {/* Feature Showcase Card */}
         <section
           aria-label="MooGold services"
-          className="my-6 sm:my-0"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setIsPaused(false)}
         >
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.075] to-white/[0.025] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-6"
+            className="relative overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-b from-white/[0.075] to-white/[0.025] p-4 shadow-[0_18px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5"
             aria-live="polite"
             aria-atomic="true"
           >
-            {/* Top hairline highlight */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[#e2c278]/40 to-transparent"
             />
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#e2c278]/25 bg-gradient-to-br from-[#e2c278]/20 to-[#138a5d]/10 text-[#ecd399] shadow-inner">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#e2c278]/25 bg-gradient-to-br from-[#e2c278]/20 to-[#138a5d]/10 text-[#ecd399] shadow-inner">
                 <ServiceIcon className="h-5 w-5" strokeWidth={1.85} />
               </div>
 
-              <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 font-mono text-[11px] font-medium tracking-wider text-white/55">
+              <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-wider text-white/55">
                 {formattedIndex} / {formattedTotal}
               </span>
             </div>
 
-            <div
-              key={service.title}
-              className="mt-5 transition-all duration-300 ease-out"
-            >
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-white">
+            <div key={service.title} className="mt-3.5">
+              <h2 className="text-base font-semibold tracking-[-0.02em] text-white sm:text-lg">
                 {service.title}
               </h2>
-              <p className="mt-1.5 min-h-[2.5rem] text-sm leading-5 text-white/60">
+              <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-[13px] leading-[1.125rem] text-white/60">
                 {service.description}
               </p>
             </div>
 
-            {/* Pagination dots inside card */}
             <div
-              className="mt-5 flex items-center gap-1.5"
+              className="mt-4 flex items-center gap-1.5"
               aria-label="Choose a service slide"
             >
               {content.services.map((item, index) => {
@@ -354,7 +343,7 @@ export default function InstalledWelcomeScreen({
                     aria-current={isActive ? "true" : undefined}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       isActive
-                        ? "w-7 bg-gradient-to-r from-[#d5b56e] to-[#f0d89e]"
+                        ? "w-6 bg-gradient-to-r from-[#d5b56e] to-[#f0d89e]"
                         : "w-1.5 bg-white/20 hover:bg-white/40"
                     }`}
                   />
@@ -364,21 +353,21 @@ export default function InstalledWelcomeScreen({
           </div>
         </section>
 
-        {/* Bottom Copy + Primary/Secondary Actions */}
+        {/* Headline, Tagline & Actions */}
         <section className="flex flex-col">
           <div className="text-center sm:text-left">
-            <h1 className="text-[2rem] font-bold leading-[1.12] tracking-[-0.035em] text-white sm:text-4xl">
+            <h1 className="text-[1.5rem] font-bold leading-[1.2] tracking-[-0.03em] text-white sm:text-[1.85rem]">
               {content.welcome}
             </h1>
-            <p className="mt-2.5 text-[15px] leading-6 text-white/65">
+            <p className="mt-1.5 text-sm leading-5 text-white/65">
               {content.tagline}
             </p>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3">
+          <div className="mt-5 flex flex-col gap-2.5">
             <Link
               href="/register"
-              className="group relative flex h-14 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#cfa959] via-[#e3c782] to-[#cfa959] px-5 text-[15px] font-bold text-[#0e2017] shadow-[0_10px_30px_rgba(213,181,110,0.22)] transition-all duration-200 hover:brightness-105 active:scale-[0.985]"
+              className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#cfa959] via-[#e3c782] to-[#cfa959] px-5 text-sm font-bold text-[#0e2017] shadow-[0_10px_28px_rgba(213,181,110,0.22)] transition-all duration-200 hover:brightness-105 active:scale-[0.985]"
             >
               <span>{content.createAccount}</span>
               <ArrowRight
@@ -389,7 +378,7 @@ export default function InstalledWelcomeScreen({
 
             <Link
               href="/login"
-              className="flex h-14 w-full items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] px-5 text-[15px] font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.09] active:scale-[0.985]"
+              className="flex h-12 w-full items-center justify-center rounded-2xl border border-white/15 bg-white/[0.05] px-5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white/25 hover:bg-white/[0.09] active:scale-[0.985]"
             >
               {content.login}
             </Link>
