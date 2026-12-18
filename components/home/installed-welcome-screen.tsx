@@ -272,7 +272,7 @@ export default function InstalledWelcomeScreen({
         className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#d5b56e]/12 blur-[90px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-md flex-col gap-8 px-5 py-6 sm:min-h-0 sm:px-6 sm:py-8">
+      <div className="relative mx-auto flex w-full max-w-md flex-col gap-15 px-5 py-6 sm:min-h-0 sm:px-6 sm:py-8">
         {/* Logo */}
         <header className="flex justify-center sm:justify-start">
           <div className="relative">
