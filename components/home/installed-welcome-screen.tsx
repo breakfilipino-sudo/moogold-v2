@@ -255,7 +255,7 @@ export default function InstalledWelcomeScreen({
   const formattedTotal = String(content.services.length).padStart(2, "0");
 
   return (
-    <main className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
+    <main className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
       {/* Subtle dot grid */}
       <div
         aria-hidden="true"
@@ -272,9 +272,9 @@ export default function InstalledWelcomeScreen({
         className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#d5b56e]/12 blur-[90px]"
       />
 
-      <div className="relative mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6 sm:gap-7 sm:px-6 sm:py-8">
+      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col justify-between px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2.5rem,env(safe-area-inset-top))] sm:min-h-0 sm:my-auto sm:gap-10 sm:px-6 sm:py-10">
         {/* Logo */}
-        <header className="flex justify-center sm:justify-start">
+        <header className="flex justify-center pt-2 sm:justify-start sm:pt-0">
           <div className="relative">
             <div
               aria-hidden="true"
@@ -294,6 +294,7 @@ export default function InstalledWelcomeScreen({
         {/* Feature Showcase Card */}
         <section
           aria-label="MooGold services"
+          className="my-auto py-4 sm:my-0 sm:py-0"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
@@ -354,7 +355,7 @@ export default function InstalledWelcomeScreen({
         </section>
 
         {/* Headline, Tagline & Actions */}
-        <section className="flex flex-col">
+        <section className="flex flex-col pb-1 sm:pb-0">
           <div className="text-center sm:text-left">
             <h1 className="text-[1.5rem] font-bold leading-[1.2] tracking-[-0.03em] text-white sm:text-[1.85rem]">
               {content.welcome}
@@ -364,7 +365,7 @@ export default function InstalledWelcomeScreen({
             </p>
           </div>
 
-          <div className="mt-5 flex flex-col gap-2.5">
+          <div className="mt-5 flex flex-col gap-3">
             <Link
               href="/register"
               className="group relative flex h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-[#cfa959] via-[#e3c782] to-[#cfa959] px-5 text-sm font-bold text-[#0e2017] shadow-[0_10px_28px_rgba(213,181,110,0.22)] transition-all duration-200 hover:brightness-105 active:scale-[0.985]"
