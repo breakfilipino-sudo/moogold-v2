@@ -255,11 +255,11 @@ export default function InstalledWelcomeScreen({
   const formattedTotal = String(content.services.length).padStart(2, "0");
 
   return (
-    <main className="relative flex h-[100dvh] flex-col overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
+    <main className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
       {/* Subtle dot grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1f6f4f_1px,transparent_1px)] opacity-20 [background-size:26px_26px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_25%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1f6f4f_1px,transparent_1px)] opacity-20 [background-size:26px_26px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_25%,#000_25%,transparent_100%)]"
       />
 
       {/* Ambient glows */}
@@ -272,8 +272,8 @@ export default function InstalledWelcomeScreen({
         className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#d5b56e]/12 blur-[90px]"
       />
 
-      <div className="relative mx-auto flex h-full w-full max-w-md flex-col justify-between px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:justify-center sm:gap-7 sm:px-6 sm:py-8">
-        {/* Logo only */}
+      <div className="relative mx-auto flex w-full max-w-md flex-col gap-6 px-5 py-6 sm:gap-7 sm:px-6 sm:py-8">
+        {/* Logo */}
         <header className="flex justify-center sm:justify-start">
           <div className="relative">
             <div
@@ -323,7 +323,7 @@ export default function InstalledWelcomeScreen({
               <h2 className="text-base font-semibold tracking-[-0.02em] text-white sm:text-lg">
                 {service.title}
               </h2>
-              <p className="mt-1 line-clamp-2 min-h-[2.25rem] text-[13px] leading-[1.125rem] text-white/60">
+              <p className="mt-1 text-[13px] leading-5 text-white/60">
                 {service.description}
               </p>
             </div>
