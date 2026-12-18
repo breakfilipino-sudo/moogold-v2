@@ -255,7 +255,7 @@ export default function InstalledWelcomeScreen({
   const formattedTotal = String(content.services.length).padStart(2, "0");
 
   return (
-    <main className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
+    <main className="relative flex h-[100dvh] flex-col justify-center overflow-hidden bg-[#05140e] text-white selection:bg-[#d5b56e]/30 selection:text-white">
       {/* Subtle dot grid */}
       <div
         aria-hidden="true"
